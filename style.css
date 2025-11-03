@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to right, #f8f9fa, #e0eafc);
+  color: #333;
+  scroll-behavior: smooth;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  transition: all 0.3s ease;
+}
+
+.navbar h1 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #111;
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  position: relative;
+}
+
+.navbar a::after {
+  content: '';
+  width: 0%;
+  height: 2px;
+  background: #0077b5;
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  transition: width 0.3s ease;
+}
+
+.navbar a:hover::after,
+.navbar a.active::after {
+  width: 100%;
+}
+
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #f3f4f6, #e0f7fa);
+  animation: fadeIn 1.2s ease-in;
+}
+
+.hero h2 {
+  font-size: 40px;
+  margin-bottom: 10px;
+  color: #111;
+  animation: slideUp 0.7s ease forwards;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #555;
+  animation: slideUp 0.9s ease forwards;
+}
+
+.social-links {
+  margin-top: 30px;
+}
+
+.social-links a {
+  margin: 0 10px;
+  padding: 10px 22px;
+  background: #0077b5;
+  color: white;
+  border-radius: 30px;
+  font-size: 14px;
+  text-decoration: none;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.social-links a:hover {
+  background: #005a8c;
+  transform: scale(1.05);
+}
+
+/* Main content */
+.content {
+  max-width: 900px;
+  margin: 60px auto;
+  background: white;
+  border-radius: 20px;
+  padding: 50px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+  animation: fadeIn 1s ease;
+}
+
+.content h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #111;
+}
+
+.content ul {
+  padding-left: 20px;
+  margin-bottom: 20px;
+}
+
+.project {
+  background: #f8f9fa;
+  border-radius: 15px;
+  padding: 20px 30px;
+  margin-bottom: 25px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project:hover {
+  transform: scale(1.02);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.1);
+}
+
+.project h3 {
+  font-size: 20px;
+  color: #0077b5;
+  margin-bottom: 8px;
+}
+
+.project a {
+  display: inline-block;
+  margin-top: 10px;
+  background: #222;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.project a:hover {
+  background: #444;
+  transform: scale(1.05);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+input, textarea {
+  padding: 14px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background-color: #f7f7f7;
+  transition: all 0.3s ease;
+  font-size: 15px;
+}
+
+input:focus, textarea:focus {
+  border-color: #0077b5;
+  background-color: #eef6f9;
+  outline: none;
+}
+
+button {
+  padding: 14px;
+  background: #0077b5;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s ease;
+}
+
+button:hover {
+  background: #005a8c;
+  transform: scale(1.03);
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 80px;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero h2 {
+    font-size: 30px;
+  }
+
+  .content {
+    margin: 30px 10px;
+    padding: 30px;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.download-btn {
+  display: inline-block;
+  margin-top: 20px;
+  background: #28a745;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.3s ease;
+}
+.download-btn:hover {
+  background: #218838;
+  transform: scale(1.05);
+}
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  margin-top: 15px;
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+}
